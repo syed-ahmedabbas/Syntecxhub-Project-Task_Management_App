@@ -70,8 +70,8 @@ function Auth() {
 
             <div className="card shadow-lg p-4 rounded-4 auth-card" style={{ maxWidth: '420px', width: '100%' }}>
                 <div className="text-center mb-4">
-                    <div className="mb-3 d-inline-flex align-items-center justify-content-center bg-white shadow-sm border p-3 rounded-4">
-                        <img src="/favicon.png" alt="Task Manager Logo" style={{ width: '85px', height: '85px', objectFit: 'contain' }} />
+                    <div className="mb-3 d-inline-flex align-items-center justify-content-center bg-white shadow-sm border p-2 rounded-4">
+                        <img src="/favicon.png" alt="Task Manager Logo" style={{ width: '140px', height: '140px', objectFit: 'contain' }} />
                     </div>
                     <h3 className="fw-bold text-dark mb-1">
                         {isLogin ? 'Welcome Back' : 'Create Account'}
