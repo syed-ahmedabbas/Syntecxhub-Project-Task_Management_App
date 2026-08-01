@@ -4,7 +4,18 @@ export const notify = (message, type) => {
     toast[type](message);
 };
 
-export const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:8080';
+const getApiUrl = () => {
+    try {
+        if (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_API_BASE_URL) {
+            return import.meta.env.VITE_API_BASE_URL;
+        }
+    } catch (e) {
+        // Safe fallback
+    }
+    return process.env.REACT_APP_API_URL || 'http://localhost:8080';
+};
+
+export const API_URL = getApiUrl();
 
 export const setAuthToken = (token) => {
     localStorage.setItem('token', token);

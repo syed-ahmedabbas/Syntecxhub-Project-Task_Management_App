@@ -15,14 +15,18 @@ app.get('/', (req, res) => {
     res.send('Task Manager API is running');
 });
 
-// Auth Routes (supports both /auth and /api/auth)
+// Auth Routes
 app.use('/auth', AuthRouter);
 app.use('/api/auth', AuthRouter);
 
-// Task Routes (supports both /tasks and /api/tasks)
+// Task Routes
 app.use('/tasks', TaskRouter);
 app.use('/api/tasks', TaskRouter);
 
+// Local development server listener
 app.listen(PORT, () => {
     console.log(`Server is running on PORT=${PORT}`);
 });
+
+// ADD THIS LINE FOR VERCEL:
+module.exports = app;
